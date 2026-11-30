@@ -32,7 +32,7 @@ class XiaomiBudgetApp extends StatelessWidget {
           secondary: Color(0xFF34D399),
           surface: Color(0xFF151A24),
         ),
-        cardTheme: CardThemeData(
+        cardTheme: CardTheme(
           color: const Color(0xFF151A24),
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -133,7 +133,7 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
         id: 'essential',
         title: 'Chi phí thiết yếu cố định',
         subtitle: 'Nhà ở, điện nước, ăn uống cơ bản',
-        color: const Color(0xFF38BDF8), // Cyan Blue
+        color: const Color(0xFF38BDF8),
         limit: 0,
         spent: 0,
       ),
@@ -141,7 +141,7 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
         id: 'flexible',
         title: 'Chi phí linh hoạt & hưởng thụ',
         subtitle: 'Cà phê, giải trí, mua sắm cá nhân',
-        color: const Color(0xFFF59E0B), // Amber
+        color: const Color(0xFFF59E0B),
         limit: 0,
         spent: 0,
       ),
@@ -149,7 +149,7 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
         id: 'emergency',
         title: 'Quỹ dự phòng & mục tiêu ngắn hạn',
         subtitle: 'Y tế, sửa chữa, du lịch, kế hoạch gần',
-        color: const Color(0xFFA78BFA), // Violet
+        color: const Color(0xFFA78BFA),
         limit: 0,
         spent: 0,
       ),
@@ -157,7 +157,7 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
         id: 'investment',
         title: 'Tiết kiệm & đầu tư dài hạn',
         subtitle: 'Tích lũy tài sản, vàng, chứng khoán',
-        color: const Color(0xFF34D399), // Emerald
+        color: const Color(0xFF34D399),
         limit: 0,
         spent: 0,
       ),
@@ -213,7 +213,6 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
           as RenderRepaintBoundary?;
       if (boundary == null) return;
 
-      // Render ở độ phân giải cao sắc nét cho màn hình Xiaomi 15 (1200x2670)
       final ui.Image image = await boundary.toImage(pixelRatio: 3.0);
       final ByteData? byteData =
           await image.toByteData(format: ui.ImageByteFormat.png);
@@ -557,7 +556,6 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
       ),
       body: Stack(
         children: [
-          // 1. Canvas ẩn tỷ lệ 9:20 (chuẩn màn hình Xiaomi 15: 1200x2670) để chụp thành hình nền khóa
           Transform.translate(
             offset: const Offset(-9999, -9999),
             child: RepaintBoundary(
@@ -566,12 +564,9 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
                   totalLimit, totalSpent, totalRemaining),
             ),
           ),
-
-          // 2. Giao diện chính trên App
           ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
             children: [
-              // Thẻ tổng quan + nút đồng bộ nhanh
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
@@ -658,7 +653,6 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -675,10 +669,7 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
                   )
                 ],
               ),
-
-              // Danh sách 4 quỹ
               ..._funds.map((f) => _buildFundCard(f)),
-
               const SizedBox(height: 16),
               const Text('LỊCH SỬ GẦN ĐÂY',
                   style: TextStyle(
@@ -840,14 +831,12 @@ class _BudgetHomePageState extends State<BudgetHomePage> {
     );
   }
 
-  /// Artboard tỷ lệ 400 x 890 (render x3.0 = 1200 x 2670 px - chuẩn Xiaomi 15)
-  /// Nửa trên để trống cho đồng hồ HyperOS; nửa dưới đặt bảng 4 quỹ Dark Mode OLED
   Widget _buildLockScreenWallpaperArtboard(
       double totalLimit, double totalSpent, double totalRemaining) {
     return Container(
       width: 400,
       height: 890,
-      color: const Color(0xFF05070B), // Đen sâu OLED tiết kiệm pin Xiaomi 15
+      color: const Color(0xFF05070B),
       padding: const EdgeInsets.fromLTRB(24, 300, 24, 70),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
