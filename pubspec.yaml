@@ -1,0 +1,21 @@
+name: xiaomi15_budget_lockscreen
+description: Ung dung quan ly 4 quy chi tieu va hien thi len man hinh khoa Xiaomi 15 (HyperOS).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
