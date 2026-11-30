@@ -20,18 +20,11 @@ jobs:
           channel: 'stable'
       - run: flutter create --org com.example --project-name xiaomi15_budget_lockscreen --platforms android .
       - run: flutter pub add shared_preferences intl
-      - name: Write App Source Code
-        run: |
-          python3 -c '
-          import os, base64
-          os.makedirs("lib", exist_ok=True)
-          os.makedirs("android/app/src/main/kotlin/com/example/xiaomi_budget", exist_ok=True)
-          '
-      - name: Copy Existing Files If Present
-        run: |
-          if [ -f main.dart ]; then cp -f main.dart lib/main.dart; fi
-          if [ -f AndroidManifest.xml ]; then cp -f AndroidManifest.xml android/app/src/main/AndroidManifest.xml; fi
-          if [ -f MainActivity.kt ]; then cp -f MainActivity.kt android/app/src/main/kotlin/com/example/xiaomi_budget/MainActivity.kt; fi
+      - run: mkdir -p lib && if [ -f main.dart ]; then mv -f main.dart lib/main.dart; fi
+      - run: mkdir -p android/app/src/main/kotlin/com/example/xiaomi_budget
+      - run: if [ -f AndroidManifest.xml ]; then cp -f AndroidManifest.xml android/app/src/main/AndroidManifest.xml; fi
+      - run: if [ -f MainActivity.kt ]; then cp -f MainActivity.kt android/app/src/main/kotlin/com/example/xiaomi_budget/MainActivity.kt; fi
+      - run: python3 -c 'import pathlib; p=pathlib.Path("android/settings.gradle"); s=p.read_text(); p.write_text(s.replace("1.7.10","1.9.24").replace("1.8.20","1.9.24")) if p.exists() else None'
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
