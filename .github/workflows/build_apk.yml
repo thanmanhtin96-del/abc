@@ -19,35 +19,12 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - run: |
-          if [ ! -f pubspec.yaml ]; then
-            cat << 'EOF' > pubspec.yaml
-          name: xiaomi15_budget_lockscreen
-          description: Ung dung quan ly 4 quy chi tieu va hien thi len man hinh khoa Xiaomi 15 (HyperOS).
-          publish_to: 'none'
-          version: 1.0.0+1
-          environment:
-            sdk: '>=3.2.0 <4.0.0'
-          dependencies:
-            flutter:
-              sdk: flutter
-            shared_preferences: ^2.3.2
-            intl: ^0.19.0
-          dev_dependencies:
-            flutter_test:
-              sdk: flutter
-            flutter_lints: ^4.0.0
-          flutter:
-            uses-material-design: true
-          EOF
-          fi
       - run: flutter create --org com.example --project-name xiaomi15_budget_lockscreen --platforms android .
-      - run: |
-          mkdir -p lib
-          if [ -f main.dart ]; then mv -f main.dart lib/main.dart; fi
-          mkdir -p android/app/src/main/kotlin/com/example/xiaomi_budget
-          if [ -f AndroidManifest.xml ]; then cp -f AndroidManifest.xml android/app/src/main/AndroidManifest.xml; fi
-          if [ -f MainActivity.kt ]; then cp -f MainActivity.kt android/app/src/main/kotlin/com/example/xiaomi_budget/MainActivity.kt; fi
+      - run: flutter pub add shared_preferences intl
+      - run: mkdir -p lib && if [ -f main.dart ]; then mv -f main.dart lib/main.dart; fi
+      - run: mkdir -p android/app/src/main/kotlin/com/example/xiaomi_budget
+      - run: if [ -f AndroidManifest.xml ]; then cp -f AndroidManifest.xml android/app/src/main/AndroidManifest.xml; fi
+      - run: if [ -f MainActivity.kt ]; then cp -f MainActivity.kt android/app/src/main/kotlin/com/example/xiaomi_budget/MainActivity.kt; fi
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
